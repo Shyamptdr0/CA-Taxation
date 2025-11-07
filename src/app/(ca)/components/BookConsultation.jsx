@@ -1,14 +1,16 @@
 "use client";
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { CalendarDays, CheckCircle } from "lucide-react";
+import { CalendarDays, CheckCircle, X } from "lucide-react";
+import {
+	Dialog,
+	DialogContent,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog";
 
-const timeSlots = [
-	"10:00 AM", "11:00 AM", "12:00 PM",
-	"2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"
-];
+const timeSlots = ["10:00 AM","11:00 AM","12:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM"];
 
-export default function BookSchedule() {
+export default function BookSchedule({ open, setOpen }) {
 	const [date, setDate] = useState("");
 	const [slot, setSlot] = useState("");
 	const [form, setForm] = useState({});
@@ -24,79 +26,90 @@ export default function BookSchedule() {
 	};
 
 	return (
-		<section id="BookConsultation" className="min-h-screen py-24 bg-gradient-to-b from-white to-gray-100">
-			<div className="max-w-4xl mx-auto px-6">
+		<Dialog open={open} onOpenChange={setOpen}>
+			<DialogContent className="max-w-md w-[95%] sm:w-full rounded-2xl p-6 sm:p-8 border-none shadow-2xl bg-white/90 backdrop-blur-md">
 
-				<motion.h2
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					className="text-center text-[38px] font-light text-gray-900"
-				>
-					Schedule a <span className="font-extrabold">Consultation</span>
-				</motion.h2>
+				{/* ✅ Header */}
+				<DialogHeader className="flex justify-between items-center border-b pb-3">
+					<DialogTitle className="text-xl sm:text-2xl font-semibold text-gray-900">
+						Book Consultation
+					</DialogTitle>
 
-				<p className="text-center text-gray-600 mt-2 max-w-lg mx-auto">
-					Select a suitable date & time, and our team will confirm your appointment.
-				</p>
+					<button
+						onClick={() => setOpen(false)}
+						className="p-1 hover:bg-gray-200 rounded-full transition"
+					>
+						<X className="text-gray-600" />
+					</button>
+				</DialogHeader>
 
-				<div className="mt-12 bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
+				{/* ✅ Body */}
+				<div className="mt-5">
 					{done ? (
-						<div className="text-center py-12">
+						<div className="text-center py-8">
 							<CheckCircle className="text-green-600 w-16 h-16 mx-auto" />
-							<p className="text-green-700 text-xl font-semibold mt-4">
+							<p className="text-green-700 text-xl font-semibold mt-3">
 								Booking Successful!
 							</p>
-							<p className="text-gray-600">
-								You will receive confirmation shortly.
+							<p className="text-gray-600 text-sm">
+								We will contact you shortly.
 							</p>
 						</div>
 					) : (
-						<form onSubmit={submit} className="space-y-6">
+						<form onSubmit={submit} className="space-y-4">
+
+							{/* Name */}
 							<input
 								type="text"
 								required
 								placeholder="Full Name"
-								className="w-full p-3 border rounded-lg"
+								className="w-full p-3 border rounded-xl text-gray-800 text-sm sm:text-base outline-none focus:ring-2 focus:ring-blue-500 transition"
 								onChange={(e) => setForm({ ...form, name: e.target.value })}
 							/>
 
+							{/* Phone */}
 							<input
 								type="text"
 								required
 								placeholder="Phone Number"
-								className="w-full p-3 border rounded-lg"
+								className="w-full p-3 border rounded-xl text-gray-800 text-sm sm:text-base outline-none focus:ring-2 focus:ring-blue-500 transition"
 								onChange={(e) => setForm({ ...form, phone: e.target.value })}
 							/>
 
+							{/* Email */}
 							<input
 								type="email"
 								required
 								placeholder="Email Address"
-								className="w-full p-3 border rounded-lg"
+								className="w-full p-3 border rounded-xl text-gray-800 text-sm sm:text-base outline-none focus:ring-2 focus:ring-blue-500 transition"
 								onChange={(e) => setForm({ ...form, email: e.target.value })}
 							/>
 
-							<div className="flex items-center gap-3 border p-3 rounded-lg">
-								<CalendarDays />
+							{/* Date Picker */}
+							<div className="flex items-center gap-3 border p-3 rounded-xl focus-within:ring-2 focus-within:ring-blue-500 transition">
+								<CalendarDays className="text-gray-600" />
 								<input
 									type="date"
 									required
-									className="flex-1 outline-none"
+									className="flex-1 outline-none text-gray-700 text-sm sm:text-base"
 									onChange={(e) => setDate(e.target.value)}
 								/>
 							</div>
 
+							{/* Time Slots */}
 							<div>
-								<p className="text-gray-700 font-medium mb-2">Select Time Slot:</p>
-								<div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+								<p className="text-gray-800 font-medium mb-2 text-sm sm:text-base">
+									Select Time Slot:
+								</p>
+								<div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
 									{timeSlots.map((t, i) => (
 										<button
 											type="button"
 											key={i}
 											onClick={() => setSlot(t)}
-											className={`py-2 rounded-lg border text-center transition
+											className={`py-2 rounded-lg border text-center text-xs sm:text-sm transition-all
 												${slot === t
-												? "bg-blue-600 text-white border-blue-600"
+												? "bg-blue-600 text-white border-blue-600 scale-[1.03] shadow-md"
 												: "border-gray-300 hover:bg-gray-100"}`}
 										>
 											{t}
@@ -105,24 +118,26 @@ export default function BookSchedule() {
 								</div>
 							</div>
 
+							{/* Message */}
 							<textarea
-								rows={4}
+								rows={3}
 								placeholder="Message (Optional)"
-								className="w-full p-3 border rounded-lg"
+								className="w-full p-3 border rounded-xl text-gray-700 text-sm sm:text-base outline-none focus:ring-2 focus:ring-blue-500 transition"
 								onChange={(e) => setForm({ ...form, message: e.target.value })}
 							/>
 
+							{/* Submit Button */}
 							<button
 								type="submit"
 								disabled={!date || !slot}
-								className="w-full bg-[#1e5483] hover:bg-[#153b5b] text-white py-4 rounded-full text-lg transition font-semibold disabled:bg-gray-400"
+								className="w-full bg-[#1e5483] hover:bg-[#153b5b] text-white py-3 rounded-full text-sm sm:text-lg transition font-semibold disabled:bg-gray-400 disabled:cursor-not-allowed"
 							>
 								Book Appointment →
 							</button>
 						</form>
 					)}
 				</div>
-			</div>
-		</section>
+			</DialogContent>
+		</Dialog>
 	);
 }
