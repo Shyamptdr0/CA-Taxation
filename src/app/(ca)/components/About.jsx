@@ -66,8 +66,8 @@ export default function About() {
 						{/* ✅ Stats Cards */}
 						<div className="grid grid-cols-2 sm:grid-cols-2 gap-4 sm:gap-5">
 							{[
-								["10+", "Years of Combined Experience"],
-								["500+", "GST & ITR Filings Completed"],
+								["25+", "Years of Combined Experience"],
+								["5000+", "GST & ITR Filings Completed"],
 								["100%", "Data Confidentiality Assurance"],
 								["24×7", "Support & Assistance"],
 							].map(([count, label], i) => (

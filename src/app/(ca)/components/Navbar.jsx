@@ -52,7 +52,7 @@ export default function Navbar({ setOpenDialog }) {
 
 				{/* Logo */}
 				<Link href="/" className="font-mono text-lg md:text-2xl font-semibold tracking-wide">
-					Sudhesh Bordia & Consultants
+					Sudhesh Bordia & Company
 				</Link>
 
 				{/* Desktop Menu */}
